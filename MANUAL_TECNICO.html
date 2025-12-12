@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual Técnico - Sistema de Gestión de Proyectos IESTP AACD</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 210mm;
+            margin: 0 auto;
+            padding: 20mm;
+            background: white;
+        }
+
+        @media print {
+            body {
+                padding: 15mm;
+            }
+
+            .page-break {
+                page-break-before: always;
+            }
+
+            h1,
+            h2,
+            h3 {
+                page-break-after: avoid;
+            }
+        }
+
+        .cover {
+            text-align: center;
+            padding: 60px 20px;
+            border: 3px solid #003B71;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .cover h1 {
+            color: #003B71;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .cover h2 {
+            color: #D62828;
+            font-size: 1.5em;
+            margin-bottom: 30px;
+        }
+
+        .cover .institution {
+            font-size: 1.2em;
+            color: #555;
+            margin-top: 40px;
+        }
+
+        .cover .date {
+            margin-top: 20px;
+            color: #777;
+        }
+
+        h1 {
+            color: #003B71;
+            border-bottom: 3px solid #D62828;
+            padding-bottom: 10px;
+            margin: 30px 0 20px;
+        }
+
+        h2 {
+            color: #003B71;
+            margin: 25px 0 15px;
+            border-left: 4px solid #D62828;
+            padding-left: 15px;
+        }
+
+        h3 {
+            color: #005EA8;
+            margin: 20px 0 12px;
+        }
+
+        h4 {
+            color: #333;
+            margin: 15px 0 10px;
+        }
+
+        p {
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+
+        ul,
+        ol {
+            margin: 10px 0 15px 25px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.9em;
+            color: #D62828;
+        }
+
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-size: 0.85em;
+        }
+
+        pre code {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .info-box {
+            background: #e7f3ff;
+            padding: 15px;
+            border-left: 4px solid #0066cc;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .warning-box {
+            background: #fff5f5;
+            padding: 15px;
+            border-left: 4px solid #D62828;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #003B71;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        .toc {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+
+        .toc h2 {
+            border: none;
+            padding: 0;
+            margin-bottom: 20px;
+        }
+
+        .toc ul {
+            list-style: none;
+            margin: 0;
+        }
+
+        .toc li {
+            padding: 5px 0;
+        }
+
+        .toc a {
+            color: #003B71;
+            text-decoration: none;
+        }
+
+        .toc a:hover {
+            text-decoration: underline;
+        }
+
+        .file-structure {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.9em;
+            margin: 15px 0;
+        }
+
+        .file-structure .folder {
+            color: #dcdcaa;
+        }
+
+        .file-structure .file {
+            color: #9cdcfe;
+        }
+
+        .function-doc {
+            background: #fafafa;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .function-doc h4 {
+            color: #003B71;
+            margin-top: 0;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+
+        .badge-admin {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .badge-investigador {
+            background: #f3e5f5;
+            color: #7b1fa2;
+        }
+
+        .badge-evaluador {
+            background: #e8f5e9;
+            color: #388e3c;
+        }
+
+        .badge-global {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        footer {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 2px solid #003B71;
+            text-align: center;
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PORTADA -->
+    <div class="cover">
+        <h1>📘 MANUAL TÉCNICO</h1>
+        <h2>Sistema de Gestión de Proyectos de Investigación</h2>
+        <p style="font-size: 1.3em; margin: 30px 0;">Con Asistente Virtual (Chatbot)</p>
+        <div class="institution">
+            <strong>IESTP "Andrés Avelino Cáceres Dorregaray"</strong><br>
+            Unidad de Investigación
+        </div>
+        <div class="date">
+            <strong>Versión:</strong> 1.0<br>
+            <strong>Fecha:</strong> Diciembre 2025
+        </div>
+    </div>
+
+    <!-- ÍNDICE -->
+    <div class="toc">
+        <h2>📑 Índice de Contenidos</h2>
+        <ul>
+            <li><strong>1.</strong> <a href="#introduccion">Introducción</a></li>
+            <li><strong>2.</strong> <a href="#arquitectura">Arquitectura del Sistema</a></li>
+            <li><strong>3.</strong> <a href="#estructura">Estructura de Archivos</a></li>
+            <li><strong>4.</strong> <a href="#modulos">Módulos del Sistema</a>
+                <ul>
+                    <li>4.1 <a href="#main">main.js - Funciones Globales</a></li>
+                    <li>4.2 <a href="#auth">auth.js - Autenticación</a></li>
+                    <li>4.3 <a href="#admin">administrador.js - Panel Administrador</a></li>
+                    <li>4.4 <a href="#investigador">investigador.js - Panel Investigador</a></li>
+                    <li>4.5 <a href="#evaluador">evaluador.js - Panel Evaluador</a></li>
+                    <li>4.6 <a href="#chatbot">chatbot.js - Asistente Virtual</a></li>
+                </ul>
+            </li>
+            <li><strong>5.</strong> <a href="#estilos">Estilos CSS</a></li>
+            <li><strong>6.</strong> <a href="#paginas">Páginas HTML</a></li>
+            <li><strong>7.</strong> <a href="#flujo">Flujo de Trabajo</a></li>
+            <li><strong>8.</strong> <a href="#credenciales">Credenciales de Acceso</a></li>
+        </ul>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- 1. INTRODUCCIÓN -->
+    <h1 id="introduccion">1. Introducción</h1>
+
+    <p>El <strong>Sistema de Gestión de Proyectos de Investigación</strong> es una aplicación web desarrollada para el
+        IESTP "Andrés Avelino Cáceres Dorregaray" que permite administrar el ciclo completo de proyectos de
+        investigación institucional.</p>
+
+    <h3>1.1 Objetivos del Sistema</h3>
+    <ul>
+        <li>Facilitar el registro y seguimiento de proyectos de investigación</li>
+        <li>Automatizar el proceso de evaluación de proyectos</li>
+        <li>Gestionar usuarios con diferentes roles y permisos</li>
+        <li>Generar reportes y documentos automáticamente</li>
+        <li>Proporcionar asistencia virtual mediante un chatbot integrado</li>
+    </ul>
+
+    <h3>1.2 Tecnologías Utilizadas</h3>
+    <table>
+        <tr>
+            <th>Tecnología</th>
+            <th>Versión</th>
+            <th>Uso</th>
+        </tr>
+        <tr>
+            <td>HTML5</td>
+            <td>5</td>
+            <td>Estructura de las páginas</td>
+        </tr>
+        <tr>
+            <td>CSS3</td>
+            <td>3</td>
+            <td>Estilos y diseño responsivo</td>
+        </tr>
+        <tr>
+            <td>JavaScript</td>
+            <td>ES6+</td>
+            <td>Lógica del cliente</td>
+        </tr>
+        <tr>
+            <td>LocalStorage</td>
+            <td>Web API</td>
+            <td>Persistencia de datos</td>
+        </tr>
+    </table>
+
+    <div class="page-break"></div>
+
+    <!-- 2. ARQUITECTURA -->
+    <h1 id="arquitectura">2. Arquitectura del Sistema</h1>
+
+    <p>El sistema sigue una arquitectura <strong>cliente-servidor simplificada</strong>, donde toda la lógica se ejecuta
+        en el navegador del cliente utilizando JavaScript vanilla.</p>
+
+    <h3>2.1 Diagrama de Arquitectura</h3>
+    <div class="info-box">
+        <pre style="background: transparent; color: #333;">
+┌─────────────────────────────────────────────────────┐
+│                    NAVEGADOR WEB                     │
+├─────────────────────────────────────────────────────┤
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐ │
+│  │   HTML      │  │    CSS      │  │ JavaScript  │ │
+│  │  (Vistas)   │  │  (Estilos)  │  │  (Lógica)   │ │
+│  └─────────────┘  └─────────────┘  └─────────────┘ │
+│                         │                           │
+│                         ▼                           │
+│              ┌─────────────────────┐               │
+│              │    LocalStorage     │               │
+│              │   (Base de Datos)   │               │
+│              └─────────────────────┘               │
+└─────────────────────────────────────────────────────┘
+        </pre>
+    </div>
+
+    <h3>2.2 Roles del Sistema</h3>
+    <table>
+        <tr>
+            <th>Rol</th>
+            <th>Descripción</th>
+            <th>Permisos</th>
+        </tr>
+        <tr>
+            <td><span class="badge badge-admin">Administrador</span></td>
+            <td>Gestiona todo el sistema</td>
+            <td>Crear/editar usuarios, ver reportes, configuración</td>
+        </tr>
+        <tr>
+            <td><span class="badge badge-investigador">Investigador</span></td>
+            <td>Registra proyectos</td>
+            <td>Crear/editar proyectos propios, subir entregables</td>
+        </tr>
+        <tr>
+            <td><span class="badge badge-evaluador">Evaluador</span></td>
+            <td>Evalúa proyectos</td>
+            <td>Revisar y calificar proyectos asignados</td>
+        </tr>
+    </table>
+
+    <div class="page-break"></div>
+
+    <!-- 3. ESTRUCTURA DE ARCHIVOS -->
+    <h1 id="estructura">3. Estructura de Archivos</h1>
+
+    <div class="file-structure">
+        <span class="folder">📁 ISTPCAJAS_CHAT/</span>
+        ├── <span class="file">📄 index.html</span> <span style="color:#6a9955"># Página de login</span>
+        ├── <span class="file">📄 dashboard-investigador.html</span> <span style="color:#6a9955"># Panel
+            investigador</span>
+        ├── <span class="file">📄 dashboard-administrador.html</span> <span style="color:#6a9955"># Panel
+            administrador</span>
+        ├── <span class="file">📄 dashboard-evaluador.html</span> <span style="color:#6a9955"># Panel evaluador</span>
+        ├── <span class="file">📄 categoria-proyectos.html</span> <span style="color:#6a9955"># Lista de
+            proyectos</span>
+        ├── <span class="file">📄 evaluar-proyecto.html</span> <span style="color:#6a9955"># Formulario
+            evaluación</span>
+        ├── <span class="file">📄 README.md</span> <span style="color:#6a9955"># Documentación</span>
+        ├── <span class="file">📄 .gitignore</span> <span style="color:#6a9955"># Archivos ignorados</span>
+        │
+        ├── <span class="folder">📁 css/</span>
+        │ ├── <span class="file">📄 styles.css</span> <span style="color:#6a9955"># Estilos principales</span>
+        │ └── <span class="file">📄 chatbot.css</span> <span style="color:#6a9955"># Estilos del chatbot</span>
+        │
+        ├── <span class="folder">📁 js/</span>
+        │ ├── <span class="file">📄 main.js</span> <span style="color:#6a9955"># Funciones globales</span>
+        │ ├── <span class="file">📄 auth.js</span> <span style="color:#6a9955"># Autenticación</span>
+        │ ├── <span class="file">📄 administrador.js</span> <span style="color:#6a9955"># Lógica administrador</span>
+        │ ├── <span class="file">📄 investigador.js</span> <span style="color:#6a9955"># Lógica investigador</span>
+        │ ├── <span class="file">📄 evaluador.js</span> <span style="color:#6a9955"># Lógica evaluador</span>
+        │ └── <span class="file">📄 chatbot.js</span> <span style="color:#6a9955"># Asistente virtual</span>
+        │
+        └── <span class="folder">📁 imagen/</span>
+        └── <span class="file">🖼️ logocajas.png</span> <span style="color:#6a9955"># Logo institucional</span>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- 4. MÓDULOS DEL SISTEMA -->
+    <h1 id="modulos">4. Módulos del Sistema</h1>
+
+    <!-- 4.1 MAIN.JS -->
+    <h2 id="main">4.1 main.js - Funciones Globales</h2>
+    <p><span class="badge badge-global">Global</span> Este módulo contiene las funciones compartidas por todos los demás
+        módulos del sistema.</p>
+
+    <h3>Constantes</h3>
+    <pre><code>const DOMINIO_INSTITUTO = '@institutocajas.edu.pe';</code></pre>
+
+    <h3>Clase StorageManager</h3>
+    <p>Gestiona la persistencia de datos en LocalStorage.</p>
+
+    <div class="function-doc">
+        <h4><code>StorageManager.setItem(key, value)</code></h4>
+        <p>Guarda un valor en LocalStorage (convierte a JSON automáticamente).</p>
+    </div>
+
+    <div class="function-doc">
+        <h4><code>StorageManager.getItem(key)</code></h4>
+        <p>Recupera un valor de LocalStorage (parsea JSON automáticamente).</p>
+    </div>
+
+    <div class="function-doc">
+        <h4><code>StorageManager.removeItem(key)</code></h4>
+        <p>Elimina un valor de LocalStorage.</p>
+    </div>
+
+    <h3>Funciones Principales</h3>
+    <table>
+        <tr>
+            <th>Función</th>
+            <th>Descripción</th>
+        </tr>
+        <tr>
+            <td><code>initDemoData()</code></td>
+            <td>Inicializa los datos de demostración (usuarios predeterminados)</td>
+        </tr>
+        <tr>
+            <td><code>getCurrentUser()</code></td>
+            <td>Obtiene el usuario actualmente logueado</td>
+        </tr>
+        <tr>
+            <td><code>logout()</code></td>
+            <td>Cierra la sesión del usuario actual</td>
+        </tr>
+        <tr>
+            <td><code>checkAuth()</code></td>
+            <td>Verifica si hay una sesión activa</td>
+        </tr>
+        <tr>
+            <td><code>checkRole(allowedRoles)</code></td>
+            <td>Verifica si el usuario tiene el rol requerido</td>
+        </tr>
+        <tr>
+            <td><code>formatDate(dateString)</code></td>
+            <td>Formatea una fecha en formato largo español</td>
+        </tr>
+        <tr>
+            <td><code>generateId()</code></td>
+            <td>Genera un ID único para nuevos registros</td>
+        </tr>
+        <tr>
+            <td><code>showNotification(message, type)</code></td>
+            <td>Muestra una notificación al usuario</td>
+        </tr>
+        <tr>
+            <td><code>getCategoryName(category)</code></td>
+            <td>Convierte el slug de categoría a nombre legible</td>
+        </tr>
+        <tr>
+            <td><code>getStatusBadge(status)</code></td>
+            <td>Genera el HTML del badge de estado</td>
+        </tr>
+    </table>
+
+    <div class="page-break"></div>
+
+    <!-- 4.2 AUTH.JS -->
+    <h2 id="auth">4.2 auth.js - Autenticación</h2>
+    <p>Módulo que maneja todo el proceso de inicio de sesión y gestión de sesiones.</p>
+
+    <h3>Flujo de Autenticación</h3>
+    <div class="info-box">
+        <ol>
+            <li>Usuario ingresa credenciales en el formulario</li>
+            <li>Sistema añade automáticamente el dominio institucional al email</li>
+            <li>Se valida el formato del email y el dominio</li>
+            <li>Se busca el usuario en LocalStorage</li>
+            <li>Si es válido, se guarda la sesión y redirige al dashboard correspondiente</li>
+        </ol>
+    </div>
+
+    <h3>Funciones Principales</h3>
+
+    <div class="function-doc">
+        <h4><code>handleLogin(e)</code></h4>
+        <p>Maneja el evento de envío del formulario de login.</p>
+        <ul>
+            <li>Valida campos vacíos</li>
+            <li>Valida formato de email</li>
+            <li>Verifica dominio institucional</li>
+            <li>Busca y valida credenciales</li>
+            <li>Crea sesión y redirige</li>
+        </ul>
+    </div>
+
+    <div class="function-doc">
+        <h4><code>checkExistingSession()</code></h4>
+        <p>Verifica si existe una sesión activa al cargar la página de login.</p>
+    </div>
+
+    <div class="function-doc">
+        <h4><code>redirectToDashboard(rol)</code></h4>
+        <p>Redirige al usuario al dashboard correspondiente según su rol.</p>
+        <pre><code>const dashboards = {
+    'administrador': 'dashboard-administrador.html',
+    'investigador': 'dashboard-investigador.html',
+    'evaluador': 'dashboard-evaluador.html'
+};</code></pre>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- 4.3 ADMINISTRADOR.JS -->
+    <h2 id="admin">4.3 administrador.js - Panel Administrador</h2>
+    <p><span class="badge badge-admin">Administrador</span> Módulo que gestiona las funcionalidades exclusivas del rol
+        administrador.</p>
+
+    <h3>Funcionalidades</h3>
+    <ul>
+        <li>Gestión de usuarios (crear, editar, eliminar)</li>
+        <li>Visualización de estadísticas generales</li>
+        <li>Generación de reportes</li>
+    </ul>
+
+    <h3>Funciones Principales</h3>
+    <table>
+        <tr>
+            <th>Función</th>
+            <th>Descripción</th>
+        </tr>
+        <tr>
+            <td><code>loadAdminStats()</code></td>
+            <td>Carga las estadísticas del panel (total usuarios, proyectos, etc.)</td>
+        </tr>
+        <tr>
+            <td><code>mostrarGestionUsuarios(e)</code></td>
+            <td>Muestra la vista de gestión de usuarios</td>
+        </tr>
+        <tr>
+            <td><code>mostrarReportes(e)</code></td>
+            <td>Muestra la vista de reportes</td>
+        </tr>
+        <tr>
+            <td><code>cargarTablaUsuarios()</code></td>
+            <td>Carga la tabla con todos los usuarios del sistema</td>
+        </tr>
+        <tr>
+            <td><code>mostrarModalCrearUsuario()</code></td>
+            <td>Abre el modal para crear un nuevo usuario</td>
+        </tr>
+        <tr>
+            <td><code>handleCrearUsuario(e)</code></td>
+            <td>Procesa la creación de un nuevo usuario</td>
+        </tr>
+        <tr>
+            <td><code>editarUsuario(userId)</code></td>
+            <td>Abre el modal para editar un usuario existente</td>
+        </tr>
+        <tr>
+            <td><code>eliminarUsuario(userId)</code></td>
+            <td>Elimina un usuario del sistema</td>
+        </tr>
+        <tr>
+            <td><code>generarCorreoInstituto(nombre, apellidos)</code></td>
+            <td>Genera automáticamente el correo institucional</td>
+        </tr>
+    </table>
+
+    <h3>Generación de Correo Institucional</h3>
+    <p>El sistema genera automáticamente correos con el formato:</p>
+    <pre><code>[inicial nombre][apellido paterno][inicial apellido materno]@institutocajas.edu.pe
+
+Ejemplo: "Lourdes Lidia Cardenas Perez" → lcardenasp@institutocajas.edu.pe</code></pre>
+
+    <div class="page-break"></div>
+
+    <!-- 4.4 INVESTIGADOR.JS -->
+    <h2 id="investigador">4.4 investigador.js - Panel Investigador</h2>
+    <p><span class="badge badge-investigador">Investigador</span> Módulo principal para el registro y gestión de
+        proyectos de investigación.</p>
+
+    <h3>Categorías de Investigación</h3>
+    <table>
+        <tr>
+            <th>Categoría</th>
+            <th>ID</th>
+            <th>Descripción</th>
+        </tr>
+        <tr>
+            <td>Investigación Aplicada</td>
+            <td><code>investigacion-aplicada</code></td>
+            <td>Proyectos que resuelven problemas prácticos</td>
+        </tr>
+        <tr>
+            <td>Innovación Tecnológica</td>
+            <td><code>innovacion-tecnologica</code></td>
+            <td>Desarrollo de nuevas tecnologías</td>
+        </tr>
+        <tr>
+            <td>Innovación Pedagógica</td>
+            <td><code>innovacion-pedagogica</code></td>
+            <td>Nuevas metodologías de enseñanza</td>
+        </tr>
+    </table>
+
+    <h3>Estructura de un Proyecto</h3>
+    <pre><code>{
+    id: "unique_id",
+    titulo: "Título del proyecto",
+    categoria: "investigacion-aplicada",
+    tipoInvestigacion: "aplicada",
+    programaEstudio: "diseno-programacion-web",
+    lineaInvestigacion: "aplicaciones-web",
+    integrantes: "Juan Pérez, María García",
+    objetivo: "Objetivo del proyecto",
+    beneficiarios: "Estudiantes de la institución",
+    localizacion: "Junín, Perú",
+    fechaInicio: "2025-01-15",
+    fechaFinalizacion: "2025-12-15",
+    investigadorId: 2,
+    investigadorNombre: "Carlos Investigador",
+    estado: "pendiente",
+    fechaCreacion: "2025-12-12",
+    paso: 1
+}</code></pre>
+
+    <h3>Funciones Principales</h3>
+    <table>
+        <tr>
+            <th>Función</th>
+            <th>Descripción</th>
+        </tr>
+        <tr>
+            <td><code>loadDashboardStats()</code></td>
+            <td>Carga estadísticas del investigador</td>
+        </tr>
+        <tr>
+            <td><code>abrirCategoria(categoria)</code></td>
+            <td>Navega a la lista de proyectos de una categoría</td>
+        </tr>
+        <tr>
+            <td><code>cargarProyectosCategoria()</code></td>
+            <td>Carga los proyectos de la categoría actual</td>
+        </tr>
+        <tr>
+            <td><code>handleNuevoProyecto(e)</code></td>
+            <td>Crea un nuevo proyecto</td>
+        </tr>
+        <tr>
+            <td><code>editarProyecto(proyectoId)</code></td>
+            <td>Edita un proyecto existente</td>
+        </tr>
+        <tr>
+            <td><code>generarReporte(proyecto)</code></td>
+            <td>Genera el reporte automático del proyecto</td>
+        </tr>
+        <tr>
+            <td><code>subirSegundoEntregable(proyectoId)</code></td>
+            <td>Sube el segundo entregable del proyecto</td>
+        </tr>
+    </table>
+
+    <div class="page-break"></div>
+
+    <!-- 4.5 EVALUADOR.JS -->
+    <h2 id="evaluador">4.5 evaluador.js - Panel Evaluador</h2>
+    <p><span class="badge badge-evaluador">Evaluador</span> Módulo para la evaluación y calificación de proyectos de
+        investigación.</p>
+
+    <h3>Proceso de Evaluación por Pasos</h3>
+    <table>
+        <tr>
+            <th>Paso</th>
+            <th>Nombre</th>
+            <th>Criterios</th>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>Información General</td>
+            <td>Título, objetivos, integrantes, fechas</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>Documento del Proyecto</td>
+            <td>Metodología, marco teórico, bibliografía</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>Avance de Investigación</td>
+            <td>Progreso, resultados parciales</td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td>Resultados</td>
+            <td>Conclusiones, productos</td>
+        </tr>
+        <tr>
+            <td>5</td>
+            <td>Informe Final</td>
+            <td>Documento completo, anexos</td>
+        </tr>
+        <tr>
+            <td>6</td>
+            <td>Publicación</td>
+            <td>Artículo científico</td>
+        </tr>
+    </table>
+
+    <h3>Estados de Evaluación</h3>
+    <ul>
+        <li><strong style="color:#FF9800;">⏳ Pendiente:</strong> Esperando revisión del evaluador</li>
+        <li><strong style="color:#4CAF50;">✅ Aprobado:</strong> Cumple con los requisitos</li>
+        <li><strong style="color:#f44336;">❌ Rechazado:</strong> Requiere correcciones</li>
+    </ul>
+
+    <h3>Funciones Principales</h3>
+    <table>
+        <tr>
+            <th>Función</th>
+            <th>Descripción</th>
+        </tr>
+        <tr>
+            <td><code>loadEvaluadorStats()</code></td>
+            <td>Carga estadísticas de evaluaciones</td>
+        </tr>
+        <tr>
+            <td><code>loadPendingCounts()</code></td>
+            <td>Cuenta proyectos pendientes por categoría</td>
+        </tr>
+        <tr>
+            <td><code>cargarProyectoParaEvaluar()</code></td>
+            <td>Carga los datos del proyecto a evaluar</td>
+        </tr>
+        <tr>
+            <td><code>cargarCriteriosPaso1-6()</code></td>
+            <td>Carga los criterios específicos de cada paso</td>
+        </tr>
+        <tr>
+            <td><code>calcularPuntuacion()</code></td>
+            <td>Calcula la puntuación total de la evaluación</td>
+        </tr>
+        <tr>
+            <td><code>handleEvaluacion(e)</code></td>
+            <td>Procesa y guarda la evaluación</td>
+        </tr>
+    </table>
+
+    <div class="page-break"></div>
+
+    <!-- 4.6 CHATBOT.JS -->
+    <h2 id="chatbot">4.6 chatbot.js - Asistente Virtual</h2>
+    <p><span class="badge badge-global">Global</span> Módulo del chatbot asistente que proporciona ayuda interactiva a
+        los usuarios.</p>
+
+    <h3>Configuración</h3>
+    <pre><code>const CHATBOT_CONFIG = {
+    name: 'Asistente IESTP',
+    version: '1.0.0',
+    greetingMessage: '¡Hola! Soy el Asistente Virtual...',
+    typingDelay: 1000,
+    enabled: true
+};</code></pre>
+
+    <h3>Base de Conocimiento</h3>
+    <p>El chatbot utiliza una base de conocimiento con palabras clave y respuestas predefinidas:</p>
+
+    <table>
+        <tr>
+            <th>Categoría</th>
+            <th>Palabras Clave</th>
+        </tr>
+        <tr>
+            <td>Saludos</td>
+            <td>hola, buenos días, buenas tardes, hey</td>
+        </tr>
+        <tr>
+            <td>Proyectos</td>
+            <td>proyecto, registrar, crear, nuevo proyecto</td>
+        </tr>
+        <tr>
+            <td>Investigación Aplicada</td>
+            <td>investigación aplicada, aplicada</td>
+        </tr>
+        <tr>
+            <td>Innovación Tecnológica</td>
+            <td>innovación tecnológica, tecnológica</td>
+        </tr>
+        <tr>
+            <td>Innovación Pedagógica</td>
+            <td>innovación pedagógica, pedagógica</td>
+        </tr>
+        <tr>
+            <td>Evaluación</td>
+            <td>evaluación, evaluar, estado, aprobado</td>
+        </tr>
+        <tr>
+            <td>Documentos</td>
+            <td>documento, pdf, subir, formato</td>
+        </tr>
+        <tr>
+            <td>Plazos</td>
+            <td>plazo, fecha, vencimiento, cuándo</td>
+        </tr>
+        <tr>
+            <td>Roles</td>
+            <td>rol, permisos, administrador, evaluador</td>
+        </tr>
+        <tr>
+            <td>Contacto</td>
+            <td>contacto, teléfono, email, correo</td>
+        </tr>
+    </table>
+
+    <h3>Clase ChatbotAssistant</h3>
+    <div class="function-doc">
+        <h4>Métodos Principales</h4>
+        <ul>
+            <li><code>init()</code> - Inicializa el chatbot y crea la interfaz</li>
+            <li><code>createChatbotUI()</code> - Genera el HTML del chatbot</li>
+            <li><code>attachEventListeners()</code> - Configura los eventos</li>
+            <li><code>toggle()</code> - Abre/cierra el chatbot</li>
+            <li><code>sendMessage()</code> - Envía un mensaje del usuario</li>
+            <li><code>getResponse(message)</code> - Busca la respuesta apropiada</li>
+            <li><code>addBotMessage(text)</code> - Añade un mensaje del bot</li>
+            <li><code>showTypingIndicator()</code> - Muestra animación de escritura</li>
+        </ul>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- 5. ESTILOS CSS -->
+    <h1 id="estilos">5. Estilos CSS</h1>
+
+    <h2>5.1 styles.css - Estilos Principales</h2>
+    <p>Contiene todos los estilos del sistema incluyendo:</p>
+
+    <h3>Variables CSS (Colores Institucionales)</h3>
+    <pre><code>:root {
+    --primary-color: #003B71;    /* Azul institucional */
+    --primary-dark: #002347;     /* Azul oscuro */
+    --primary-light: #005EA8;    /* Azul acento */
+    --secondary-color: #D62828;  /* Rojo institucional */
+    
+    --success-color: #4CAF50;
+    --danger-color: #f44336;
+    --warning-color: #FF9800;
+    --info-color: #2196F3;
+}</code></pre>
+
+    <h3>Componentes Estilizados</h3>
+    <ul>
+        <li>Página de Login con diseño split-screen</li>
+        <li>Sidebar con navegación</li>
+        <li>Top bar con notificaciones</li>
+        <li>Tarjetas de categoría y resumen</li>
+        <li>Tablas de datos</li>
+        <li>Modales</li>
+        <li>Formularios</li>
+        <li>Badges de estado y rol</li>
+        <li>Notificaciones toast</li>
+    </ul>
+
+    <h2>5.2 chatbot.css - Estilos del Chatbot</h2>
+    <p>Estilos específicos para el asistente virtual:</p>
+    <ul>
+        <li>Botón flotante con animación de pulso</li>
+        <li>Ventana de chat con header y área de mensajes</li>
+        <li>Burbujas de mensaje (usuario y bot)</li>
+        <li>Indicador de escritura animado</li>
+        <li>Sugerencias rápidas</li>
+        <li>Diseño responsivo para móviles</li>
+        <li>Soporte para modo oscuro</li>
+    </ul>
+
+    <div class="page-break"></div>
+
+    <!-- 6. PÁGINAS HTML -->
+    <h1 id="paginas">6. Páginas HTML</h1>
+
+    <table>
+        <tr>
+            <th>Archivo</th>
+            <th>Rol</th>
+            <th>Descripción</th>
+        </tr>
+        <tr>
+            <td><code>index.html</code></td>
+            <td>Todos</td>
+            <td>Página de inicio de sesión</td>
+        </tr>
+        <tr>
+            <td><code>dashboard-administrador.html</code></td>
+            <td><span class="badge badge-admin">Admin</span></td>
+            <td>Panel de control del administrador</td>
+        </tr>
+        <tr>
+            <td><code>dashboard-investigador.html</code></td>
+            <td><span class="badge badge-investigador">Inv</span></td>
+            <td>Panel del investigador con categorías</td>
+        </tr>
+        <tr>
+            <td><code>dashboard-evaluador.html</code></td>
+            <td><span class="badge badge-evaluador">Eval</span></td>
+            <td>Panel del evaluador con proyectos pendientes</td>
+        </tr>
+        <tr>
+            <td><code>categoria-proyectos.html</code></td>
+            <td><span class="badge badge-investigador">Inv</span> <span class="badge badge-evaluador">Eval</span></td>
+            <td>Lista de proyectos por categoría</td>
+        </tr>
+        <tr>
+            <td><code>evaluar-proyecto.html</code></td>
+            <td><span class="badge badge-evaluador">Eval</span></td>
+            <td>Formulario de evaluación de proyectos</td>
+        </tr>
+    </table>
+
+    <!-- 7. FLUJO DE TRABAJO -->
+    <h1 id="flujo">7. Flujo de Trabajo</h1>
+
+    <h3>7.1 Flujo del Investigador</h3>
+    <div class="info-box">
+        <ol>
+            <li>Iniciar sesión como investigador</li>
+            <li>Seleccionar categoría de investigación</li>
+            <li>Crear nuevo proyecto (Paso 1: Información General)</li>
+            <li>Sistema genera reporte automático</li>
+            <li>Esperar evaluación del Paso 1</li>
+            <li>Si es aprobado, subir Paso 2 (Documento)</li>
+            <li>Continuar con los pasos siguientes hasta completar</li>
+        </ol>
+    </div>
+
+    <h3>7.2 Flujo del Evaluador</h3>
+    <div class="info-box">
+        <ol>
+            <li>Iniciar sesión como evaluador</li>
+            <li>Ver proyectos pendientes por categoría</li>
+            <li>Seleccionar proyecto a evaluar</li>
+            <li>Revisar criterios y asignar puntuación</li>
+            <li>Aprobar o rechazar con comentarios</li>
+            <li>Si rechaza, asignar fecha límite de corrección</li>
+        </ol>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- 8. CREDENCIALES -->
+    <h1 id="credenciales">8. Credenciales de Acceso</h1>
+
+    <div class="warning-box">
+        <strong>⚠️ Importante:</strong> Estas son credenciales de demostración. En un entorno de producción, deben
+        cambiarse inmediatamente.
+    </div>
+
+    <table>
+        <tr>
+            <th>Rol</th>
+            <th>Usuario</th>
+            <th>Contraseña</th>
+        </tr>
+        <tr>
+            <td><span class="badge badge-admin">Administrador</span></td>
+            <td>admin@institutocajas.edu.pe</td>
+            <td>admin123</td>
+        </tr>
+        <tr>
+            <td><span class="badge badge-investigador">Investigador</span></td>
+            <td>investigador@institutocajas.edu.pe</td>
+            <td>inv123</td>
+        </tr>
+        <tr>
+            <td><span class="badge badge-evaluador">Evaluador</span></td>
+            <td>evaluador@institutocajas.edu.pe</td>
+            <td>eval123</td>
+        </tr>
+    </table>
+
+    <div class="highlight">
+        <strong>💡 Nota:</strong> Al escribir el usuario en el formulario de login, solo es necesario escribir la parte
+        antes del @. El sistema agrega automáticamente <code>@institutocajas.edu.pe</code>.
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p><strong>Manual Técnico - Sistema de Gestión de Proyectos de Investigación</strong></p>
+        <p>IESTP "Andrés Avelino Cáceres Dorregaray" - Unidad de Investigación</p>
+        <p>Versión 1.0 - Diciembre 2025</p>
+    </footer>
+
+</body>
+
+</html>
